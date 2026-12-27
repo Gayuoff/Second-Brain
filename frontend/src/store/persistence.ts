@@ -85,6 +85,28 @@ export function indexedDbPersistence(
   };
 }
 
+export interface StoredWorkspace {
+  workspaceId: string;
+  name: string;
+}
+
+/** Every workspace saved in this browser, by name. */
+export async function listStoredWorkspaces(
+  factory: IDBFactory = indexedDB,
+  name: string = DB_NAME,
+): Promise<StoredWorkspace[]> {
+  const db = await open(factory, name);
+  try {
+    const records = await request<SpecRecord[]>(db.transaction("specs").objectStore("specs").getAll());
+    return records
+      .filter((r) => r.spec !== null)
+      .map((r) => ({ workspaceId: r.workspaceId, name: r.spec!.name }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  } finally {
+    db.close();
+  }
+}
+
 function open(factory: IDBFactory, name: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const req = factory.open(name, DB_VERSION);

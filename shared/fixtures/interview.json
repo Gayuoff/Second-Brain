@@ -1,0 +1,517 @@
+{
+  "questions": [
+    {
+      "key": "focus",
+      "prompt": "What's on your plate right now?",
+      "help": "Pick everything that applies. You'll get a space for each.",
+      "kind": "multi",
+      "choices": [
+        {
+          "key": "reader",
+          "label": "Reading",
+          "icon": "book-open",
+          "description": "A bookshelf, highlights and your thoughts"
+        },
+        {
+          "key": "student",
+          "label": "Studying",
+          "icon": "graduation-cap",
+          "description": "Assignments, exams, flashcards"
+        },
+        {
+          "key": "fitness",
+          "label": "Fitness",
+          "icon": "dumbbell",
+          "description": "Training plan, workout log, goals"
+        },
+        {
+          "key": "kids",
+          "label": "Kids' homework",
+          "icon": "trophy",
+          "description": "Homework as quests with stars"
+        },
+        {
+          "key": "care",
+          "label": "Health & family",
+          "icon": "heart-pulse",
+          "description": "Medicines, appointments, family numbers"
+        },
+        {
+          "key": "work",
+          "label": "Work",
+          "icon": "briefcase",
+          "description": "Tasks, clients, hours, invoices"
+        }
+      ],
+      "showIf": null,
+      "required": true
+    },
+    {
+      "key": "reader_habits",
+      "prompt": "While you read, you\u2026",
+      "help": "Pick all that apply.",
+      "kind": "multi",
+      "choices": [
+        {
+          "key": "highlight",
+          "label": "Highlight lines I love",
+          "icon": "pencil",
+          "description": null
+        },
+        {
+          "key": "thoughts",
+          "label": "Write down my thoughts",
+          "icon": "notebook-pen",
+          "description": null
+        },
+        {
+          "key": "just_read",
+          "label": "Just read",
+          "icon": "book-open",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "reader"
+      },
+      "required": true
+    },
+    {
+      "key": "reader_pace",
+      "prompt": "How much do you want to read this year?",
+      "help": null,
+      "kind": "single",
+      "choices": [
+        {
+          "key": "few",
+          "label": "A few good books",
+          "icon": null,
+          "description": "About 6"
+        },
+        {
+          "key": "monthly",
+          "label": "A book a month",
+          "icon": null,
+          "description": "12 books"
+        },
+        {
+          "key": "lots",
+          "label": "As many as I can",
+          "icon": null,
+          "description": "24 or more"
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "reader"
+      },
+      "required": true
+    },
+    {
+      "key": "student_exams",
+      "prompt": "When are your next exams?",
+      "help": null,
+      "kind": "single",
+      "choices": [
+        {
+          "key": "soon",
+          "label": "In the next 2 weeks",
+          "icon": "flame",
+          "description": null
+        },
+        {
+          "key": "month",
+          "label": "In 1\u20132 months",
+          "icon": "calendar",
+          "description": null
+        },
+        {
+          "key": "later",
+          "label": "Later this year",
+          "icon": "calendar-days",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "student"
+      },
+      "required": true
+    },
+    {
+      "key": "student_methods",
+      "prompt": "You like to study with\u2026",
+      "help": "Pick all that apply.",
+      "kind": "multi",
+      "choices": [
+        {
+          "key": "flashcards",
+          "label": "Flashcards",
+          "icon": "brain",
+          "description": null
+        },
+        {
+          "key": "sessions",
+          "label": "Timed focus sessions",
+          "icon": "timer",
+          "description": null
+        },
+        {
+          "key": "papers",
+          "label": "Past papers",
+          "icon": "file-text",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "student"
+      },
+      "required": true
+    },
+    {
+      "key": "fitness_goal",
+      "prompt": "What's your goal?",
+      "help": null,
+      "kind": "single",
+      "choices": [
+        {
+          "key": "race",
+          "label": "Run a race",
+          "icon": "route",
+          "description": null
+        },
+        {
+          "key": "strength",
+          "label": "Get stronger",
+          "icon": "dumbbell",
+          "description": null
+        },
+        {
+          "key": "move",
+          "label": "Move every day",
+          "icon": "heart-pulse",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "fitness"
+      },
+      "required": true
+    },
+    {
+      "key": "fitness_days",
+      "prompt": "How often can you train?",
+      "help": null,
+      "kind": "single",
+      "choices": [
+        {
+          "key": "few",
+          "label": "2\u20133 days a week",
+          "icon": null,
+          "description": null
+        },
+        {
+          "key": "most",
+          "label": "4\u20135 days a week",
+          "icon": null,
+          "description": null
+        },
+        {
+          "key": "daily",
+          "label": "Every day",
+          "icon": null,
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "fitness"
+      },
+      "required": true
+    },
+    {
+      "key": "kids_role",
+      "prompt": "Who's using it?",
+      "help": null,
+      "kind": "single",
+      "choices": [
+        {
+          "key": "student",
+          "label": "I'm the student",
+          "icon": "star",
+          "description": null
+        },
+        {
+          "key": "parent",
+          "label": "I'm a parent",
+          "icon": "users",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "kids"
+      },
+      "required": true
+    },
+    {
+      "key": "kids_subjects",
+      "prompt": "Which subjects have homework?",
+      "help": "Pick all that apply.",
+      "kind": "multi",
+      "choices": [
+        {
+          "key": "math",
+          "label": "Math",
+          "icon": null,
+          "description": null
+        },
+        {
+          "key": "science",
+          "label": "Science",
+          "icon": null,
+          "description": null
+        },
+        {
+          "key": "english",
+          "label": "English",
+          "icon": null,
+          "description": null
+        },
+        {
+          "key": "languages",
+          "label": "Languages",
+          "icon": null,
+          "description": null
+        },
+        {
+          "key": "art",
+          "label": "Art",
+          "icon": null,
+          "description": null
+        },
+        {
+          "key": "history",
+          "label": "History",
+          "icon": null,
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "kids"
+      },
+      "required": true
+    },
+    {
+      "key": "care_for",
+      "prompt": "Who is it for?",
+      "help": null,
+      "kind": "single",
+      "choices": [
+        {
+          "key": "me",
+          "label": "Me",
+          "icon": "user",
+          "description": null
+        },
+        {
+          "key": "someone",
+          "label": "Someone I care for",
+          "icon": "heart-handshake",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "care"
+      },
+      "required": true
+    },
+    {
+      "key": "care_needs",
+      "prompt": "What would help most?",
+      "help": "Pick all that apply.",
+      "kind": "multi",
+      "choices": [
+        {
+          "key": "medicines",
+          "label": "Remembering medicines",
+          "icon": "pill",
+          "description": null
+        },
+        {
+          "key": "appointments",
+          "label": "Appointments",
+          "icon": "calendar-check",
+          "description": null
+        },
+        {
+          "key": "contacts",
+          "label": "Family & doctors' numbers",
+          "icon": "phone",
+          "description": null
+        },
+        {
+          "key": "readings",
+          "label": "Health readings",
+          "icon": "heart-pulse",
+          "description": "Blood pressure, sugar, weight"
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "care"
+      },
+      "required": true
+    },
+    {
+      "key": "work_kind",
+      "prompt": "How do you work?",
+      "help": null,
+      "kind": "single",
+      "choices": [
+        {
+          "key": "clients",
+          "label": "With clients (freelance)",
+          "icon": "handshake",
+          "description": null
+        },
+        {
+          "key": "team",
+          "label": "In a team",
+          "icon": "users",
+          "description": null
+        },
+        {
+          "key": "business",
+          "label": "I run a business",
+          "icon": "store",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "work"
+      },
+      "required": true
+    },
+    {
+      "key": "work_track",
+      "prompt": "What do you want to keep track of?",
+      "help": "Pick all that apply.",
+      "kind": "multi",
+      "choices": [
+        {
+          "key": "tasks",
+          "label": "Tasks & projects",
+          "icon": "list-todo",
+          "description": null
+        },
+        {
+          "key": "deals",
+          "label": "Leads & deals",
+          "icon": "target",
+          "description": null
+        },
+        {
+          "key": "hours",
+          "label": "Time & hours",
+          "icon": "clock",
+          "description": null
+        },
+        {
+          "key": "invoices",
+          "label": "Invoices & money",
+          "icon": "receipt",
+          "description": null
+        }
+      ],
+      "showIf": {
+        "question": "focus",
+        "includes": "work"
+      },
+      "required": true
+    },
+    {
+      "key": "style",
+      "prompt": "Pick a look",
+      "help": "You can change it any time.",
+      "kind": "style",
+      "choices": [
+        {
+          "key": "minimal",
+          "label": "Minimal",
+          "icon": "layout-dashboard",
+          "description": "Clean and focused"
+        },
+        {
+          "key": "library",
+          "label": "Library",
+          "icon": "library",
+          "description": "Warm, like paper and books"
+        },
+        {
+          "key": "playful",
+          "label": "Playful",
+          "icon": "sparkles",
+          "description": "Bright and friendly"
+        },
+        {
+          "key": "arcade",
+          "label": "Arcade",
+          "icon": "gamepad-2",
+          "description": "Bold, like a game"
+        }
+      ],
+      "showIf": null,
+      "required": true
+    },
+    {
+      "key": "motivation",
+      "prompt": "What keeps you going?",
+      "help": null,
+      "kind": "motivation",
+      "choices": [
+        {
+          "key": "none",
+          "label": "Just let me work",
+          "icon": "list-checks",
+          "description": "No scores, no streaks"
+        },
+        {
+          "key": "gentle",
+          "label": "Gentle progress",
+          "icon": "chart-pie",
+          "description": "Progress rings and streaks"
+        },
+        {
+          "key": "gamified",
+          "label": "Full game mode",
+          "icon": "trophy",
+          "description": "XP, levels, quests and badges"
+        },
+        {
+          "key": "competitive",
+          "label": "Compete with friends",
+          "icon": "flame",
+          "description": "Challenges and leaderboards"
+        }
+      ],
+      "showIf": null,
+      "required": true
+    },
+    {
+      "key": "name",
+      "prompt": "Name your space",
+      "help": "Optional.",
+      "kind": "text",
+      "choices": [],
+      "showIf": null,
+      "required": false
+    }
+  ]
+}

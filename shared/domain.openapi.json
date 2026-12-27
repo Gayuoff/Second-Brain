@@ -76,6 +76,115 @@
         "title": "ActorKind",
         "type": "string"
       },
+      "BuildRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "today": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Today"
+          }
+        },
+        "required": [
+          "answers",
+          "today"
+        ],
+        "title": "BuildRequest",
+        "type": "object"
+      },
+      "BuildResult": {
+        "additionalProperties": false,
+        "properties": {
+          "spec": {
+            "$ref": "#/components/schemas/Spec"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StarterItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "spec",
+          "items"
+        ],
+        "title": "BuildResult",
+        "type": "object"
+      },
+      "Choice": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z0-9-]{1,40}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Icon"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "icon",
+          "description"
+        ],
+        "title": "Choice",
+        "type": "object"
+      },
       "Condition": {
         "additionalProperties": false,
         "properties": {
@@ -110,7 +219,12 @@
           "gallery",
           "doc",
           "chart",
-          "progress"
+          "progress",
+          "shelf",
+          "quotes",
+          "logger",
+          "reader",
+          "flashcards"
         ],
         "title": "Display",
         "type": "string"
@@ -297,6 +411,23 @@
         "title": "FieldType",
         "type": "string"
       },
+      "Interview": {
+        "additionalProperties": false,
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "title": "Interview",
+        "type": "object"
+      },
       "Item": {
         "additionalProperties": false,
         "description": "Any record in a workspace: task, note, client, medicine, quest. Its spec type gives it shape.\n\nWidgets never own items; every view is a query over the same pool.",
@@ -429,6 +560,38 @@
         "type": "object"
       },
       "JsonValue": {},
+      "Link": {
+        "additionalProperties": false,
+        "description": "A relation from a starter item to another, by the other's ref. `kind` is the field key.",
+        "properties": {
+          "kind": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "to"
+        ],
+        "title": "Link",
+        "type": "object"
+      },
+      "Motivation": {
+        "description": "How progress is presented: from nothing at all to XP, levels and challenges.",
+        "enum": [
+          "none",
+          "gentle",
+          "gamified",
+          "competitive"
+        ],
+        "title": "Motivation",
+        "type": "string"
+      },
       "ObjectType": {
         "additionalProperties": false,
         "properties": {
@@ -731,6 +894,78 @@
         "title": "Query",
         "type": "object"
       },
+      "Question": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "help": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Help"
+          },
+          "kind": {
+            "enum": [
+              "single",
+              "multi",
+              "text",
+              "style",
+              "motivation"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "choices": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "showIf": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShowIf"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "required": {
+            "default": true,
+            "title": "Required",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "prompt",
+          "help",
+          "kind",
+          "choices",
+          "showIf",
+          "required"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
       "Relation": {
         "additionalProperties": false,
         "description": "A directed link between two items, e.g. assignment -> subject. Together: the graph.",
@@ -825,6 +1060,28 @@
         "title": "Rule",
         "type": "object"
       },
+      "ShowIf": {
+        "additionalProperties": false,
+        "description": "Ask a question only when an earlier answer includes a choice.",
+        "properties": {
+          "question": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "title": "Question",
+            "type": "string"
+          },
+          "includes": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "title": "Includes",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "includes"
+        ],
+        "title": "ShowIf",
+        "type": "object"
+      },
       "Sort": {
         "additionalProperties": false,
         "properties": {
@@ -854,8 +1111,8 @@
         "additionalProperties": false,
         "properties": {
           "formatVersion": {
-            "const": 1,
-            "default": 1,
+            "const": 2,
+            "default": 2,
             "title": "Formatversion",
             "type": "integer"
           },
@@ -882,7 +1139,8 @@
             "$ref": "#/components/schemas/Theme",
             "default": {
               "accent": "#6366f1",
-              "tone": "professional",
+              "style": "minimal",
+              "motivation": "none",
               "density": "comfortable",
               "radius": "md",
               "mode": "system"
@@ -950,6 +1208,61 @@
         "title": "Spec",
         "type": "object"
       },
+      "StarterItem": {
+        "additionalProperties": false,
+        "description": "An item a new workspace starts with, so it feels lived-in from the first second.",
+        "properties": {
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "type": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "title": "Type",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "default": {},
+            "title": "Data",
+            "type": "object"
+          },
+          "links": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ref",
+          "type",
+          "title",
+          "data",
+          "links"
+        ],
+        "title": "StarterItem",
+        "type": "object"
+      },
+      "Style": {
+        "description": "A style pack: type, colour, shape, motion and celebrations, applied to every block.",
+        "enum": [
+          "minimal",
+          "library",
+          "playful",
+          "arcade"
+        ],
+        "title": "Style",
+        "type": "string"
+      },
       "Theme": {
         "additionalProperties": false,
         "properties": {
@@ -959,9 +1272,13 @@
             "title": "Accent",
             "type": "string"
           },
-          "tone": {
-            "$ref": "#/components/schemas/Tone",
-            "default": "professional"
+          "style": {
+            "$ref": "#/components/schemas/Style",
+            "default": "minimal"
+          },
+          "motivation": {
+            "$ref": "#/components/schemas/Motivation",
+            "default": "none"
           },
           "density": {
             "default": "comfortable",
@@ -997,23 +1314,14 @@
         },
         "required": [
           "accent",
-          "tone",
+          "style",
+          "motivation",
           "density",
           "radius",
           "mode"
         ],
         "title": "Theme",
         "type": "object"
-      },
-      "Tone": {
-        "enum": [
-          "professional",
-          "playful",
-          "calm",
-          "bold"
-        ],
-        "title": "Tone",
-        "type": "string"
       },
       "Trigger": {
         "additionalProperties": false,

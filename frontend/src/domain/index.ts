@@ -26,7 +26,8 @@ export type ActionKind = Schemas["ActionKind"];
 export type Journey = Schemas["Journey"];
 export type Phase = Schemas["Phase"];
 export type Theme = Schemas["Theme"];
-export type Tone = Schemas["Tone"];
+export type Style = Schemas["Style"];
+export type Motivation = Schemas["Motivation"];
 
 export type Item = Schemas["Item"];
 export type Relation = Schemas["Relation"];
@@ -37,3 +38,10 @@ export type Actor = Schemas["Actor"];
 export type ActorKind = Schemas["ActorKind"];
 export type Workspace = Schemas["Workspace"];
 export type JsonValue = Schemas["JsonValue"];
+
+export type Interview = Schemas["Interview"];
+export type Question = Schemas["Question"];
+export type Choice = Schemas["Choice"];
+export type BuildRequest = Schemas["BuildRequest"];
+export type BuildResult = Schemas["BuildResult"];
+export type StarterItem = Schemas["StarterItem"];

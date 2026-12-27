@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { useApplyTheme, useColorMode } from "@/design/colorMode";
 import { Toaster } from "@/design/toast";
 import { addPage } from "@/spec/ops";
+import { useRoot } from "@/rootContext";
 import { useStore } from "@/store";
 import { buildCommands } from "./commands";
 import { CommandPalette } from "./CommandPalette";
@@ -18,6 +19,7 @@ export function Shell() {
   const store = useStore();
   const edit = useEditSpec();
   const navigate = useNavigate();
+  const root = useRoot();
   const { mode, dark, setMode } = useColorMode(spec.theme.mode);
   useApplyTheme(spec.theme, dark);
 
@@ -61,8 +63,9 @@ export function Shell() {
         editing,
         onToggleEditing: toggleEditing,
         onNewPage: newPage,
+        onStartOver: root?.startOver,
       }),
-    [spec, store, navigate, setMode, editing, toggleEditing, newPage],
+    [spec, store, navigate, setMode, editing, toggleEditing, newPage, root],
   );
 
   return (

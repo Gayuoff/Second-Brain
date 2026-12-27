@@ -27,6 +27,8 @@ export interface CommandContext {
   editing: boolean;
   onToggleEditing: () => void;
   onNewPage: () => void;
+  /** Present when the app can start a new workspace (it runs inside Root). */
+  onStartOver?: () => void;
 }
 
 const MODES: { mode: ColorMode; label: string; icon: string; keywords: string }[] = [
@@ -43,6 +45,7 @@ export function buildCommands({
   editing,
   onToggleEditing,
   onNewPage,
+  onStartOver,
 }: CommandContext): Command[] {
   return [
     ...spec.pages.map((page) => ({
@@ -79,6 +82,18 @@ export function buildCommands({
       keywords: "arrange move resize views customize",
       run: onToggleEditing,
     },
+    ...(onStartOver
+      ? [
+          {
+            id: "start-over",
+            title: "Start a new workspace",
+            section: "Workspace",
+            icon: "sparkles",
+            keywords: "new interview onboarding setup fresh",
+            run: onStartOver,
+          },
+        ]
+      : []),
     {
       id: "undo",
       title: "Undo",

@@ -60,7 +60,8 @@ export function PageScreen(props: PageScreenProps) {
   );
 }
 
-function StaticGrid({ page }: { page: Page }) {
+/** A page's views on the 12-column grid. Also renders the onboarding previews. */
+export function StaticGrid({ page }: { page: Page }) {
   const spec = useSpec();
   return (
     <div className="sb-grid">

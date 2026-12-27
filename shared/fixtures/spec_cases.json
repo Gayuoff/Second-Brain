@@ -3,12 +3,13 @@
     {
       "name": "board needs groupBy",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -341,12 +342,13 @@
     {
       "name": "groupBy must be a select field",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -680,12 +682,13 @@
     {
       "name": "calendar needs dateField",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -1018,12 +1021,13 @@
     {
       "name": "dateField must be a date",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -1357,12 +1361,13 @@
     {
       "name": "view of an unknown type",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -1696,12 +1701,13 @@
     {
       "name": "sort on an unknown field",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -2034,12 +2040,13 @@
     {
       "name": "duplicate view key",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -2400,12 +2407,13 @@
     {
       "name": "duplicate page key",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -2743,12 +2751,13 @@
     {
       "name": "block of an unknown view",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -3082,12 +3091,13 @@
     {
       "name": "overlapping blocks",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -3421,12 +3431,13 @@
     {
       "name": "block past the grid",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -3760,12 +3771,13 @@
     {
       "name": "relation to an unknown type",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -4099,12 +4111,13 @@
     {
       "name": "select without options",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -4422,12 +4435,13 @@
     {
       "name": "reserved field key",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -4766,12 +4780,13 @@
     {
       "name": "'in' without a list",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -5105,12 +5120,13 @@
     {
       "name": "rule on an unknown field",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -5444,12 +5460,13 @@
     {
       "name": "phase outside the journey",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"
@@ -5799,12 +5816,13 @@
     {
       "name": "overlapping phases",
       "spec": {
-        "formatVersion": 1,
+        "formatVersion": 2,
         "name": "Study HQ",
         "description": null,
         "theme": {
           "accent": "#0ea5e9",
-          "tone": "calm",
+          "style": "minimal",
+          "motivation": "none",
           "density": "comfortable",
           "radius": "md",
           "mode": "system"

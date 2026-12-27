@@ -53,6 +53,6 @@ export function useApplyTheme(theme: Theme, dark: boolean): void {
       root.style.setProperty(name, value);
     }
     root.style.colorScheme = dark ? "dark" : "light";
-    root.dataset.tone = theme.tone;
+    root.dataset.style = theme.style;
   }, [theme, dark]);
 }

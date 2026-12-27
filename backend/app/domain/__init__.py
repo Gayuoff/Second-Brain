@@ -11,6 +11,7 @@ from app.domain.spec import (
     FieldDef,
     FieldType,
     Journey,
+    Motivation,
     ObjectType,
     Op,
     Option,
@@ -21,15 +22,15 @@ from app.domain.spec import (
     Rule,
     Sort,
     Spec,
+    Style,
     Theme,
-    Tone,
     Trigger,
     View,
 )
 
 __all__ = [
     "Action", "ActionKind", "Actor", "ActorKind", "Condition", "Display", "Event", "EventType",
-    "FieldDef", "FieldType", "Item", "Journey", "ObjectType", "Op", "Option", "Origin", "Page",
-    "Phase", "Placement", "Query", "Relation", "Rule", "Sort", "Spec", "Theme", "Tone", "Trigger",
-    "View", "Workspace", "new_id", "utc_now",
+    "FieldDef", "FieldType", "Item", "Journey", "Motivation", "ObjectType", "Op", "Option",
+    "Origin", "Page", "Phase", "Placement", "Query", "Relation", "Rule", "Sort", "Spec", "Style",
+    "Theme", "Trigger", "View", "Workspace", "new_id", "utc_now",
 ]

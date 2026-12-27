@@ -27,6 +27,10 @@ export default {
       },
       fontFamily: {
         sans: "var(--font)",
+        heading: "var(--heading-font, var(--font))",
+      },
+      boxShadow: {
+        card: "var(--shadow)",
       },
       transitionDuration: {
         DEFAULT: "var(--motion)",

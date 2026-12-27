@@ -7,7 +7,7 @@ problem is reported at once, so the Architect AI can repair a spec in a single r
 
 from datetime import date
 from enum import StrEnum
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field, JsonValue, model_validator
 
@@ -160,6 +160,11 @@ class Display(StrEnum):
     DOC = "doc"
     CHART = "chart"
     PROGRESS = "progress"
+    SHELF = "shelf"
+    QUOTES = "quotes"
+    LOGGER = "logger"
+    READER = "reader"
+    FLASHCARDS = "flashcards"
 
 
 _NEEDS_DATE = {Display.CALENDAR, Display.TIMELINE}
@@ -288,19 +293,37 @@ class Journey(DomainModel):
         return self
 
 
-# --- Theme: the skin --------------------------------------------------------------------------
+# --- Theme: how it looks and what keeps people going ------------------------------------------
 
 
-class Tone(StrEnum):
-    PROFESSIONAL = "professional"
+class Style(StrEnum):
+    """A style pack: type, colour, shape, motion and celebrations, applied to every block."""
+
+    MINIMAL = "minimal"
+    LIBRARY = "library"
     PLAYFUL = "playful"
-    CALM = "calm"
-    BOLD = "bold"
+    ARCADE = "arcade"
+
+
+class Motivation(StrEnum):
+    """How progress is presented: from nothing at all to XP, levels and challenges."""
+
+    NONE = "none"
+    GENTLE = "gentle"
+    GAMIFIED = "gamified"
+    COMPETITIVE = "competitive"
+
+
+# Format 1 had `theme.tone`; each tone maps to the style pack closest to it.
+TONE_TO_STYLE = {
+    "professional": "minimal", "calm": "library", "playful": "playful", "bold": "arcade",
+}
 
 
 class Theme(DomainModel):
     accent: Hex = "#6366f1"
-    tone: Tone = Tone.PROFESSIONAL
+    style: Style = Style.MINIMAL
+    motivation: Motivation = Motivation.NONE
     density: Literal["compact", "comfortable", "spacious"] = "comfortable"
     radius: Literal["none", "sm", "md", "lg"] = "md"
     mode: Literal["light", "dark", "system"] = "system"
@@ -310,7 +333,7 @@ class Theme(DomainModel):
 
 
 class Spec(DomainModel):
-    format_version: Literal[1] = 1
+    format_version: Literal[2] = 2
     name: Label
     description: str | None = Field(default=None, max_length=500)
     theme: Theme = Theme()
@@ -325,6 +348,25 @@ class Spec(DomainModel):
 
     def view(self, key: str) -> View | None:
         return next((v for v in self.views if v.key == key), None)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _upgrade(cls, data: Any) -> Any:
+        """Upgrade specs stored in an older format. 1 → 2: theme.tone became theme.style."""
+        if not isinstance(data, dict):
+            return data
+        version = data.get("formatVersion", data.get("format_version"))
+        if version != 1:
+            return data
+        data = {k: v for k, v in data.items() if k not in ("formatVersion", "format_version")}
+        data["formatVersion"] = 2
+        theme = data.get("theme")
+        if isinstance(theme, dict) and "tone" in theme:
+            theme = dict(theme)
+            tone = theme.pop("tone")
+            theme.setdefault("style", TONE_TO_STYLE.get(tone, Style.MINIMAL))
+            data["theme"] = theme
+        return data
 
     @model_validator(mode="after")
     def _check_references(self) -> "Spec":

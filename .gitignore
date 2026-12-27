@@ -15,12 +15,13 @@ __pycache__/
 .env
 .env.local
 .env.*.local
-.env.production
 *service-account*.json
-deploy-env.yaml
 
 # Firebase
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
 .firebase/
+# kept from the previous repo version
+.env.production
+deploy-env.yaml

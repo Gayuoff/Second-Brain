@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { STUDY_HQ } from "@/workspace/examples";
+import blueprintIcons from "../../../shared/fixtures/blueprint_icons.json";
+import interview from "../../../shared/fixtures/interview.json";
 import { ICON_NAMES, ICONS } from "./icons";
 
 describe("icon set", () => {
@@ -10,6 +12,15 @@ describe("icon set", () => {
       ...["undo-2", "redo-2", "sun", "moon", "monitor", "file", "plus", "file-plus", "layout-dashboard"],
     ].filter((name): name is string => Boolean(name));
     expect(used.filter((name) => !ICONS[name])).toEqual([]);
+  });
+
+  it("covers every icon the backend interview uses", () => {
+    const used = interview.questions.flatMap((q) => q.choices.map((c) => c.icon));
+    expect(used.filter((name) => name && !ICONS[name])).toEqual([]);
+  });
+
+  it("covers every icon a blueprint puts on pages and item types", () => {
+    expect(blueprintIcons.icons.filter((name) => !ICONS[name])).toEqual([]);
   });
 
   it("uses spec-valid icon names (lowercase letters, digits, dashes)", () => {

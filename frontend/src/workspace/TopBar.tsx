@@ -7,6 +7,7 @@ import { MOD } from "@/design/Kbd";
 import { EditableText } from "@/renderers/shared/EditableText";
 import { removePage, renamePage } from "@/spec/ops";
 import { useHistory, useStore } from "@/store";
+import { AskAI } from "./AskAI";
 import { useEditSpec } from "./editSpec";
 import { useSpec } from "./spec";
 
@@ -53,6 +54,7 @@ export function TopBar({
         />
       </h1>
 
+      <AskAI />
       {editing && (
         <Button
           icon

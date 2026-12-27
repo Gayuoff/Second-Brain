@@ -39,6 +39,41 @@ export interface components {
          * @enum {string}
          */
         ActorKind: "human" | "ai" | "agent" | "system";
+        /** BuildRequest */
+        BuildRequest: {
+            /** Answers */
+            answers: {
+                [key: string]: string | string[];
+            };
+            /**
+             * Today
+             * @default null
+             */
+            today: string | null;
+        };
+        /** BuildResult */
+        BuildResult: {
+            spec: components["schemas"]["Spec"];
+            /** Items */
+            items: components["schemas"]["StarterItem"][];
+        };
+        /** Choice */
+        Choice: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Icon
+             * @default null
+             */
+            icon: string | null;
+            /**
+             * Description
+             * @default null
+             */
+            description: string | null;
+        };
         /** Condition */
         Condition: {
             /** Field */
@@ -51,7 +86,7 @@ export interface components {
          * Display
          * @enum {string}
          */
-        Display: "list" | "board" | "table" | "calendar" | "timeline" | "gallery" | "doc" | "chart" | "progress";
+        Display: "list" | "board" | "table" | "calendar" | "timeline" | "gallery" | "doc" | "chart" | "progress" | "shelf" | "quotes" | "logger" | "reader" | "flashcards";
         /**
          * Event
          * @description One append-only entry in the workspace log: the source of truth for history and undo.
@@ -129,6 +164,11 @@ export interface components {
          * @enum {string}
          */
         FieldType: "text" | "long_text" | "number" | "checkbox" | "date" | "datetime" | "select" | "multi_select" | "relation" | "url" | "file" | "ink";
+        /** Interview */
+        Interview: {
+            /** Questions */
+            questions: components["schemas"]["Question"][];
+        };
         /**
          * Item
          * @description Any record in a workspace: task, note, client, medicine, quest. Its spec type gives it shape.
@@ -198,6 +238,22 @@ export interface components {
             phases: components["schemas"]["Phase"][];
         };
         JsonValue: unknown;
+        /**
+         * Link
+         * @description A relation from a starter item to another, by the other's ref. `kind` is the field key.
+         */
+        Link: {
+            /** Kind */
+            kind: string;
+            /** To */
+            to: string;
+        };
+        /**
+         * Motivation
+         * @description How progress is presented: from nothing at all to XP, levels and challenges.
+         * @enum {string}
+         */
+        Motivation: "none" | "gentle" | "gamified" | "competitive";
         /** ObjectType */
         ObjectType: {
             /** Key */
@@ -310,6 +366,35 @@ export interface components {
              */
             limit: number | null;
         };
+        /** Question */
+        Question: {
+            /** Key */
+            key: string;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Help
+             * @default null
+             */
+            help: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "single" | "multi" | "text" | "style" | "motivation";
+            /**
+             * Choices
+             * @default []
+             */
+            choices: components["schemas"]["Choice"][];
+            /** @default null */
+            showIf: components["schemas"]["ShowIf"] | null;
+            /**
+             * Required
+             * @default true
+             */
+            required: boolean;
+        };
         /**
          * Relation
          * @description A directed link between two items, e.g. assignment -> subject. Together: the graph.
@@ -348,6 +433,16 @@ export interface components {
             /** Then */
             then: components["schemas"]["Action"][];
         };
+        /**
+         * ShowIf
+         * @description Ask a question only when an earlier answer includes a choice.
+         */
+        ShowIf: {
+            /** Question */
+            question: string;
+            /** Includes */
+            includes: string;
+        };
         /** Sort */
         Sort: {
             /** Field */
@@ -363,10 +458,10 @@ export interface components {
         Spec: {
             /**
              * Formatversion
-             * @default 1
+             * @default 2
              * @constant
              */
-            formatVersion: 1;
+            formatVersion: 2;
             /** Name */
             name: string;
             /**
@@ -377,7 +472,8 @@ export interface components {
             /**
              * @default {
              *       "accent": "#6366f1",
-             *       "tone": "professional",
+             *       "style": "minimal",
+             *       "motivation": "none",
              *       "density": "comfortable",
              *       "radius": "md",
              *       "mode": "system"
@@ -398,6 +494,36 @@ export interface components {
             /** @default null */
             journey: components["schemas"]["Journey"] | null;
         };
+        /**
+         * StarterItem
+         * @description An item a new workspace starts with, so it feels lived-in from the first second.
+         */
+        StarterItem: {
+            /** Ref */
+            ref: string;
+            /** Type */
+            type: string;
+            /** Title */
+            title: string;
+            /**
+             * Data
+             * @default {}
+             */
+            data: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /**
+             * Links
+             * @default []
+             */
+            links: components["schemas"]["Link"][];
+        };
+        /**
+         * Style
+         * @description A style pack: type, colour, shape, motion and celebrations, applied to every block.
+         * @enum {string}
+         */
+        Style: "minimal" | "library" | "playful" | "arcade";
         /** Theme */
         Theme: {
             /**
@@ -405,8 +531,10 @@ export interface components {
              * @default #6366f1
              */
             accent: string;
-            /** @default professional */
-            tone: components["schemas"]["Tone"];
+            /** @default minimal */
+            style: components["schemas"]["Style"];
+            /** @default none */
+            motivation: components["schemas"]["Motivation"];
             /**
              * Density
              * @default comfortable
@@ -426,11 +554,6 @@ export interface components {
              */
             mode: "light" | "dark" | "system";
         };
-        /**
-         * Tone
-         * @enum {string}
-         */
-        Tone: "professional" | "playful" | "calm" | "bold";
         /** Trigger */
         Trigger: {
             on: components["schemas"]["EventType"];

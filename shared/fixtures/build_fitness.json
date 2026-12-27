@@ -1,0 +1,879 @@
+{
+  "spec": {
+    "formatVersion": 2,
+    "name": "My Second Brain",
+    "description": "Built for: Fitness, Health & family",
+    "theme": {
+      "accent": "#f97316",
+      "style": "playful",
+      "motivation": "gentle",
+      "density": "spacious",
+      "radius": "lg",
+      "mode": "system"
+    },
+    "types": [
+      {
+        "key": "workout",
+        "label": "Workout",
+        "icon": "dumbbell",
+        "fields": [
+          {
+            "key": "kind",
+            "label": "Kind",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "key": "run",
+                "label": "Run",
+                "color": "#f97316"
+              },
+              {
+                "key": "strength",
+                "label": "Strength",
+                "color": "#8b5cf6"
+              },
+              {
+                "key": "walk",
+                "label": "Walk",
+                "color": "#22c55e"
+              },
+              {
+                "key": "ride",
+                "label": "Ride",
+                "color": "#0ea5e9"
+              },
+              {
+                "key": "yoga",
+                "label": "Yoga",
+                "color": "#ec4899"
+              }
+            ],
+            "targetType": null
+          },
+          {
+            "key": "status",
+            "label": "Status",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "key": "planned",
+                "label": "Planned",
+                "color": "#94a3b8"
+              },
+              {
+                "key": "done",
+                "label": "Done",
+                "color": "#22c55e"
+              }
+            ],
+            "targetType": null
+          },
+          {
+            "key": "date",
+            "label": "Date",
+            "type": "date",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "minutes",
+            "label": "Minutes",
+            "type": "number",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "distance_km",
+            "label": "Distance (km)",
+            "type": "number",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "effort",
+            "label": "Effort",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "key": "easy",
+                "label": "Easy",
+                "color": "#22c55e"
+              },
+              {
+                "key": "moderate",
+                "label": "Moderate",
+                "color": "#f59e0b"
+              },
+              {
+                "key": "hard",
+                "label": "Hard",
+                "color": "#ef4444"
+              }
+            ],
+            "targetType": null
+          },
+          {
+            "key": "notes",
+            "label": "How it felt",
+            "type": "long_text",
+            "required": false,
+            "options": [],
+            "targetType": null
+          }
+        ]
+      },
+      {
+        "key": "fitness_goal",
+        "label": "Goal",
+        "icon": "target",
+        "fields": [
+          {
+            "key": "target_date",
+            "label": "Target date",
+            "type": "date",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "status",
+            "label": "Status",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "key": "active",
+                "label": "Active",
+                "color": "#3b82f6"
+              },
+              {
+                "key": "achieved",
+                "label": "Achieved",
+                "color": "#22c55e"
+              }
+            ],
+            "targetType": null
+          }
+        ]
+      },
+      {
+        "key": "medicine",
+        "label": "Medicine",
+        "icon": "pill",
+        "fields": [
+          {
+            "key": "taken_today",
+            "label": "Taken today",
+            "type": "checkbox",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "dose",
+            "label": "Dose",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "times",
+            "label": "When",
+            "type": "multi_select",
+            "required": false,
+            "options": [
+              {
+                "key": "morning",
+                "label": "Morning",
+                "color": "#facc15"
+              },
+              {
+                "key": "afternoon",
+                "label": "Afternoon",
+                "color": "#fb923c"
+              },
+              {
+                "key": "evening",
+                "label": "Evening",
+                "color": "#8b5cf6"
+              },
+              {
+                "key": "night",
+                "label": "Night",
+                "color": "#1e3a8a"
+              }
+            ],
+            "targetType": null
+          },
+          {
+            "key": "notes",
+            "label": "Notes",
+            "type": "long_text",
+            "required": false,
+            "options": [],
+            "targetType": null
+          }
+        ]
+      },
+      {
+        "key": "appointment",
+        "label": "Appointment",
+        "icon": "calendar-check",
+        "fields": [
+          {
+            "key": "when",
+            "label": "When",
+            "type": "datetime",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "with",
+            "label": "With",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "place",
+            "label": "Place",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "targetType": null
+          }
+        ]
+      },
+      {
+        "key": "contact",
+        "label": "Contact",
+        "icon": "contact",
+        "fields": [
+          {
+            "key": "phone",
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "relation",
+            "label": "Who",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "key": "family",
+                "label": "Family",
+                "color": "#ec4899"
+              },
+              {
+                "key": "doctor",
+                "label": "Doctor",
+                "color": "#3b82f6"
+              },
+              {
+                "key": "friend",
+                "label": "Friend",
+                "color": "#22c55e"
+              },
+              {
+                "key": "neighbour",
+                "label": "Neighbour",
+                "color": "#f59e0b"
+              }
+            ],
+            "targetType": null
+          }
+        ]
+      },
+      {
+        "key": "reading",
+        "label": "Reading",
+        "icon": "heart-pulse",
+        "fields": [
+          {
+            "key": "kind",
+            "label": "Kind",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "key": "bp",
+                "label": "Blood pressure",
+                "color": "#ef4444"
+              },
+              {
+                "key": "sugar",
+                "label": "Blood sugar",
+                "color": "#f59e0b"
+              },
+              {
+                "key": "weight",
+                "label": "Weight",
+                "color": "#3b82f6"
+              }
+            ],
+            "targetType": null
+          },
+          {
+            "key": "value",
+            "label": "Value",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "targetType": null
+          },
+          {
+            "key": "measured_at",
+            "label": "Measured",
+            "type": "datetime",
+            "required": false,
+            "options": [],
+            "targetType": null
+          }
+        ]
+      }
+    ],
+    "views": [
+      {
+        "key": "this_week",
+        "title": "Coming up",
+        "display": "list",
+        "query": {
+          "type": "workout",
+          "where": [
+            {
+              "field": "status",
+              "op": "eq",
+              "value": "planned"
+            }
+          ],
+          "match": "all",
+          "sort": [
+            {
+              "field": "date",
+              "dir": "asc"
+            }
+          ],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [
+          "date",
+          "minutes"
+        ],
+        "options": {}
+      },
+      {
+        "key": "training_plan",
+        "title": "Training plan",
+        "display": "calendar",
+        "query": {
+          "type": "workout",
+          "where": [],
+          "match": "all",
+          "sort": [],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": "date",
+        "fields": [],
+        "options": {}
+      },
+      {
+        "key": "workout_log",
+        "title": "Workout log",
+        "display": "logger",
+        "query": {
+          "type": "workout",
+          "where": [
+            {
+              "field": "status",
+              "op": "eq",
+              "value": "done"
+            }
+          ],
+          "match": "all",
+          "sort": [
+            {
+              "field": "date",
+              "dir": "desc"
+            }
+          ],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [
+          "kind",
+          "minutes",
+          "distance_km",
+          "effort"
+        ],
+        "options": {}
+      },
+      {
+        "key": "fitness_goals",
+        "title": "Goals",
+        "display": "list",
+        "query": {
+          "type": "fitness_goal",
+          "where": [],
+          "match": "all",
+          "sort": [],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [
+          "target_date",
+          "status"
+        ],
+        "options": {}
+      },
+      {
+        "key": "medicines",
+        "title": "Today's medicines",
+        "display": "list",
+        "query": {
+          "type": "medicine",
+          "where": [],
+          "match": "all",
+          "sort": [],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [
+          "dose",
+          "times"
+        ],
+        "options": {}
+      },
+      {
+        "key": "appointments",
+        "title": "Appointments",
+        "display": "calendar",
+        "query": {
+          "type": "appointment",
+          "where": [],
+          "match": "all",
+          "sort": [],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": "when",
+        "fields": [],
+        "options": {}
+      },
+      {
+        "key": "contacts",
+        "title": "Important people",
+        "display": "table",
+        "query": {
+          "type": "contact",
+          "where": [],
+          "match": "all",
+          "sort": [
+            {
+              "field": "title",
+              "dir": "asc"
+            }
+          ],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [
+          "relation",
+          "phone"
+        ],
+        "options": {}
+      },
+      {
+        "key": "readings",
+        "title": "Health readings",
+        "display": "logger",
+        "query": {
+          "type": "reading",
+          "where": [],
+          "match": "all",
+          "sort": [
+            {
+              "field": "measured_at",
+              "dir": "desc"
+            }
+          ],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [
+          "kind",
+          "value",
+          "measured_at"
+        ],
+        "options": {}
+      },
+      {
+        "key": "fitness_progress",
+        "title": "Progress: Fitness",
+        "display": "progress",
+        "query": {
+          "type": "workout",
+          "where": [],
+          "match": "all",
+          "sort": [],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [],
+        "options": {
+          "metric": "completion",
+          "field": "status",
+          "value": "done",
+          "motivation": "gentle"
+        }
+      },
+      {
+        "key": "care_progress",
+        "title": "Progress: Health & family",
+        "display": "progress",
+        "query": {
+          "type": "medicine",
+          "where": [],
+          "match": "all",
+          "sort": [],
+          "limit": null
+        },
+        "groupBy": null,
+        "dateField": null,
+        "fields": [],
+        "options": {
+          "metric": "completion",
+          "field": "taken_today",
+          "value": true,
+          "motivation": "gentle"
+        }
+      }
+    ],
+    "pages": [
+      {
+        "key": "home",
+        "title": "Home",
+        "icon": "house",
+        "blocks": [
+          {
+            "view": "fitness_progress",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "view": "care_progress",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "view": "this_week",
+            "x": 0,
+            "y": 4,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "view": "medicines",
+            "x": 6,
+            "y": 4,
+            "w": 6,
+            "h": 9
+          }
+        ]
+      },
+      {
+        "key": "training",
+        "title": "Training",
+        "icon": "dumbbell",
+        "blocks": [
+          {
+            "view": "training_plan",
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 11
+          },
+          {
+            "view": "this_week",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 11
+          },
+          {
+            "view": "workout_log",
+            "x": 0,
+            "y": 11,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "view": "fitness_goals",
+            "x": 8,
+            "y": 11,
+            "w": 4,
+            "h": 9
+          }
+        ]
+      },
+      {
+        "key": "care",
+        "title": "My health",
+        "icon": "heart-pulse",
+        "blocks": [
+          {
+            "view": "medicines",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "view": "appointments",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 11
+          },
+          {
+            "view": "contacts",
+            "x": 0,
+            "y": 11,
+            "w": 12,
+            "h": 8
+          },
+          {
+            "view": "readings",
+            "x": 0,
+            "y": 19,
+            "w": 12,
+            "h": 8
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "journey": null
+  },
+  "items": [
+    {
+      "ref": "fitness1",
+      "type": "workout",
+      "title": "Brisk walk",
+      "data": {
+        "kind": "walk",
+        "status": "planned",
+        "date": "2026-10-19",
+        "minutes": 30,
+        "distance_km": 3.0,
+        "effort": "easy"
+      },
+      "links": []
+    },
+    {
+      "ref": "fitness2",
+      "type": "workout",
+      "title": "Yoga flow",
+      "data": {
+        "kind": "yoga",
+        "status": "planned",
+        "date": "2026-10-21",
+        "minutes": 25,
+        "effort": "easy"
+      },
+      "links": []
+    },
+    {
+      "ref": "fitness3",
+      "type": "workout",
+      "title": "Bike ride",
+      "data": {
+        "kind": "ride",
+        "status": "planned",
+        "date": "2026-10-23",
+        "minutes": 40,
+        "distance_km": 12.0,
+        "effort": "moderate"
+      },
+      "links": []
+    },
+    {
+      "ref": "fitness4",
+      "type": "workout",
+      "title": "Brisk walk",
+      "data": {
+        "kind": "walk",
+        "status": "done",
+        "date": "2026-10-17",
+        "minutes": 30,
+        "distance_km": 3.0,
+        "effort": "easy"
+      },
+      "links": []
+    },
+    {
+      "ref": "fitness5",
+      "type": "workout",
+      "title": "Yoga flow",
+      "data": {
+        "kind": "yoga",
+        "status": "done",
+        "date": "2026-10-15",
+        "minutes": 25,
+        "effort": "easy"
+      },
+      "links": []
+    },
+    {
+      "ref": "fitness6",
+      "type": "workout",
+      "title": "Bike ride",
+      "data": {
+        "kind": "ride",
+        "status": "done",
+        "date": "2026-10-13",
+        "minutes": 40,
+        "distance_km": 12.0,
+        "effort": "moderate"
+      },
+      "links": []
+    },
+    {
+      "ref": "fitness7",
+      "type": "fitness_goal",
+      "title": "Move 30 minutes every day",
+      "data": {
+        "target_date": "2026-11-17",
+        "status": "active"
+      },
+      "links": []
+    },
+    {
+      "ref": "care1",
+      "type": "medicine",
+      "title": "Blood pressure tablet",
+      "data": {
+        "dose": "1 tablet",
+        "times": [
+          "morning"
+        ],
+        "taken_today": false
+      },
+      "links": []
+    },
+    {
+      "ref": "care2",
+      "type": "medicine",
+      "title": "Vitamin D",
+      "data": {
+        "dose": "1 capsule",
+        "times": [
+          "afternoon"
+        ],
+        "taken_today": false
+      },
+      "links": []
+    },
+    {
+      "ref": "care3",
+      "type": "medicine",
+      "title": "Evening tablet",
+      "data": {
+        "dose": "1 tablet",
+        "times": [
+          "evening"
+        ],
+        "taken_today": false
+      },
+      "links": []
+    },
+    {
+      "ref": "care4",
+      "type": "appointment",
+      "title": "Check-up",
+      "data": {
+        "when": "2026-10-22T10:30",
+        "with": "Dr. Rao",
+        "place": "City Clinic"
+      },
+      "links": []
+    },
+    {
+      "ref": "care5",
+      "type": "appointment",
+      "title": "Eye test",
+      "data": {
+        "when": "2026-10-30T15:00",
+        "with": "Vision Centre",
+        "place": "Main Street"
+      },
+      "links": []
+    },
+    {
+      "ref": "care6",
+      "type": "contact",
+      "title": "Priya (daughter)",
+      "data": {
+        "phone": "555-0101",
+        "relation": "family"
+      },
+      "links": []
+    },
+    {
+      "ref": "care7",
+      "type": "contact",
+      "title": "Dr. Rao",
+      "data": {
+        "phone": "555-0142",
+        "relation": "doctor"
+      },
+      "links": []
+    },
+    {
+      "ref": "care8",
+      "type": "contact",
+      "title": "Mr. Das (next door)",
+      "data": {
+        "phone": "555-0177",
+        "relation": "neighbour"
+      },
+      "links": []
+    },
+    {
+      "ref": "care9",
+      "type": "reading",
+      "title": "Morning reading",
+      "data": {
+        "kind": "bp",
+        "value": "128/82",
+        "measured_at": "2026-10-17T08:00"
+      },
+      "links": []
+    }
+  ]
+}

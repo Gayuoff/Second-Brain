@@ -1,12 +1,17 @@
 import {
+  BookOpen,
+  Brain,
   Calendar,
   ChartColumn,
   ChartGantt,
+  ClipboardList,
   FileText,
   Kanban,
   LayoutGrid,
+  Library,
   List,
   type LucideIcon,
+  Quote,
   Table,
   Target,
 } from "lucide-react";
@@ -22,6 +27,11 @@ export const DISPLAY_ICONS: Record<Display, LucideIcon> = {
   doc: FileText,
   chart: ChartColumn,
   progress: Target,
+  shelf: Library,
+  quotes: Quote,
+  logger: ClipboardList,
+  reader: BookOpen,
+  flashcards: Brain,
 };
 
 export const DISPLAY_LABELS: Record<Display, string> = {
@@ -34,4 +44,9 @@ export const DISPLAY_LABELS: Record<Display, string> = {
   doc: "Document",
   chart: "Chart",
   progress: "Progress",
+  shelf: "Shelf",
+  quotes: "Quote wall",
+  logger: "Log",
+  reader: "Reader",
+  flashcards: "Flashcards",
 };

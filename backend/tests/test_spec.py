@@ -23,7 +23,7 @@ def test_round_trips_through_camel_case_wire_format():
     spec = Spec.model_validate(spec_dict())
     wire = spec.model_dump(mode="json")
     assert wire["views"][0]["groupBy"] == "status"
-    assert wire["formatVersion"] == 1
+    assert wire["formatVersion"] == 2
     assert Spec.model_validate(wire) == spec
 
 

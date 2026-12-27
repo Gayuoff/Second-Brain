@@ -5,7 +5,7 @@ Used by tests today, and as seeds for the offline planner and the preview sandbo
 
 STUDENT_SPEC = {
     "name": "Study HQ",
-    "theme": {"accent": "#0ea5e9", "tone": "calm"},
+    "theme": {"accent": "#0ea5e9", "style": "minimal"},
     "types": [
         {
             "key": "assignment",

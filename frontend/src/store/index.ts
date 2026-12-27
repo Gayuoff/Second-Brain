@@ -8,7 +8,14 @@ export {
   useWorkspaceSpec,
 } from "./hooks";
 export { newId } from "./ids";
-export { type Change, indexedDbPersistence, type Persistence, type Snapshot } from "./persistence";
+export {
+  type Change,
+  indexedDbPersistence,
+  listStoredWorkspaces,
+  type Persistence,
+  type Snapshot,
+  type StoredWorkspace,
+} from "./persistence";
 export { fieldValue, type Group, groupItems, makeQuery, runQuery } from "./query";
 export {
   type HistoryState,

@@ -1,34 +1,42 @@
 import { describe, expect, it } from "vitest";
 import type { Theme } from "@/domain";
-import { accentForeground, themeVars } from "./tokens";
+import { accentForeground, STYLE_KEYS, themeVars } from "./tokens";
 
 const base: Theme = {
   accent: "#6366f1",
-  tone: "professional",
+  style: "minimal",
+  motivation: "none",
   density: "comfortable",
   radius: "md",
   mode: "system",
 };
 
 describe("themeVars", () => {
-  it("gives every tone its own personality", () => {
-    const pro = themeVars(base, false);
-    const playful = themeVars({ ...base, tone: "playful" }, false);
-    expect(parseInt(playful["--radius"]!)).toBeGreaterThan(parseInt(pro["--radius"]!));
-    expect(playful["--ease"]).not.toBe(pro["--ease"]);
+  it("gives every style pack its own personality", () => {
+    const looks = STYLE_KEYS.map((style) => JSON.stringify(themeVars({ ...base, style }, false)));
+    expect(new Set(looks).size).toBe(STYLE_KEYS.length);
+
+    const minimal = themeVars(base, false);
+    const playful = themeVars({ ...base, style: "playful" }, false);
+    expect(parseInt(playful["--radius"]!)).toBeGreaterThan(parseInt(minimal["--radius"]!));
     expect(playful["--canvas"]).toContain("var(--accent)");
-    expect(themeVars({ ...base, tone: "bold" }, false)["--heading-weight"]).toBe("800");
+    expect(themeVars({ ...base, style: "library" }, false)["--heading-font"]).toMatch(/serif/);
+    expect(themeVars({ ...base, style: "arcade" }, false)["--heading-weight"]).toBe("800");
   });
 
-  it("switches palettes for dark mode", () => {
-    expect(themeVars(base, true)["--canvas"]).not.toBe(themeVars(base, false)["--canvas"]);
+  it("switches palettes for dark mode in every pack", () => {
+    for (const style of STYLE_KEYS) {
+      expect(themeVars({ ...base, style }, true)["--canvas"]).not.toBe(
+        themeVars({ ...base, style }, false)["--canvas"],
+      );
+    }
   });
 
   it("scales spacing with density and keeps square corners square", () => {
     const compact = themeVars({ ...base, density: "compact" }, false);
     const spacious = themeVars({ ...base, density: "spacious" }, false);
     expect(parseFloat(compact["--row-h"]!)).toBeLessThan(parseFloat(spacious["--row-h"]!));
-    expect(themeVars({ ...base, radius: "none", tone: "playful" }, false)["--radius"]).toBe("0px");
+    expect(themeVars({ ...base, radius: "none", style: "playful" }, false)["--radius"]).toBe("0px");
   });
 });
 

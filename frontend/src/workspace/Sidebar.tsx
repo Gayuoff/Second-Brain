@@ -5,6 +5,7 @@ import { Icon } from "@/design/Icon";
 import { Kbd, MOD } from "@/design/Kbd";
 import { pagePath } from "./routes";
 import { useSpec } from "./spec";
+import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
 
 interface SidebarProps {
   onOpenPalette: () => void;
@@ -62,7 +63,7 @@ export function Sidebar({ onOpenPalette, onNewPage }: SidebarProps) {
         </button>
       </nav>
 
-      <p className="border-t border-line px-4 py-3 text-xs text-muted">Saved on this device</p>
+      <WorkspaceSwitcher />
     </aside>
   );
 }

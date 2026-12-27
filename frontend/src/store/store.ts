@@ -1,4 +1,5 @@
 import type { Event, EventType, Item, Origin, Query, Relation, Spec } from "../domain";
+import { upgradeSpec } from "../spec/migrate";
 import { checkItemData, checkSpec } from "../spec/validate";
 import { type Attrs, type EventMeta, invertEvent, mergeData, patchItem } from "./apply";
 import { newId } from "./ids";
@@ -124,7 +125,7 @@ export class WorkspaceStore {
     if (!this.persistence) return;
     const snapshot = await this.persistence.load(this.workspaceId);
     if (snapshot.spec) {
-      this.specState = snapshot.spec;
+      this.specState = upgradeSpec(snapshot.spec);
       this.touched.add(topics.spec);
     }
     for (const item of snapshot.items) this.putItem(item);
